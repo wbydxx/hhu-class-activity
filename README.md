@@ -46,6 +46,11 @@ Windows 上等价于把文件夹放到：
 
 放好后重启对话，技能生效。
 
+**不想用 git？** 在仓库页面点 `Code` → `Download ZIP`（直链：
+`https://github.com/wbydxx/hhu-class-activity/archive/refs/heads/main.zip`）。
+解压出来的文件夹叫 `hhu-class-activity-main`，**必须改名为 `hhu-class-activity`**
+再放进技能目录，否则技能名对不上、装不进去。
+
 ### 2. 初始化班级档案（约 2 分钟）
 
 在**你平时干活的那个文件夹**里执行：
