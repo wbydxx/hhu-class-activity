@@ -1,0 +1,31 @@
+{
+  "_说明": "把 {{...}} 换成你们班的真实信息。填空用中文，不要留占位符。committee 默认留空：正文与纪要都不写具体人名，避免个人信息进入作品。",
+  "school": "{{学校全称}}",
+  "college": "{{学院简称}}",
+  "college_full": "{{学校全称}}{{学院简称}}",
+  "class_short": "{{年级专业班级，如 2026级软件工程1班}}",
+  "class_name": "{{文件命名用短名，如 26软工1班}}",
+  "organizer_suffix": "{{主办后缀，如 团支部；不需要就留空}}",
+  "student_count": 0,
+  "campus": "{{校区名}}",
+  "address": "{{校区地址}}",
+  "default_venue": "{{常用场地}}",
+  "report_platform": "{{活动报备平台，没有就留空}}",
+  "credit_name": "{{学时或学分名称，没有就留空}}",
+  "advisor_title": "{{指导老师称谓}}",
+  "_logo_说明": "封面标识。variant 可选：school（默认，只有校徽+校名，任何学校可用）/ school-college（加学院名，内置图是本校素材，换校须自备）/ emblem（只有校徽）/ name（只有校名）/ none（不放图）/ custom（用 file 指定自己的图片）。width 是宽度占版心的比例，0.62 适合校名版。",
+  "logo": {
+    "variant": "school",
+    "file": "",
+    "width": 0.62
+  },
+  "_logo_confirmed_说明": "使用者确认过封面标识后改成 true，之后就不再重复询问。",
+  "logo_confirmed": false,
+  "_minutes_说明": "会议纪要默认不写具体人名（写「班长」「学习委员」这类职务），需要写姓名时把 write_names 改成 true。",
+  "minutes": {
+    "write_names": false
+  },
+  "fact_words": ["{{容易被编造的校情词1}}", "{{校情词2}}"],
+  "committee": [],
+  "notes": "committee 默认可留空；本文件不要提交到公开仓库或参赛包。"
+}

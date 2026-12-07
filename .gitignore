@@ -1,0 +1,16 @@
+# 使用者本地生成、不该提交的文件
+.activity-session.json
+class-profile.json
+*-content.json
+*-minutes-content.json
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# 生成物：自检会重新生成，不需要进仓库
+*.docx
+*.pdf
+
+# 标识图的 png 由 _b64/ 自动还原，避免二进制文件进仓库
+assets/logos/*.png

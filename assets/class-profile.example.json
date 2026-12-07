@@ -1,0 +1,35 @@
+{
+  "_说明": "虚构示例档案，用于演示与自检，不含任何真实个人信息。正式使用请用 init_profile.py 生成自己的档案。",
+  "school": "示例大学",
+  "college": "计算机学院",
+  "college_full": "示例大学计算机学院",
+  "class_short": "2026级软件工程1班",
+  "class_name": "26软工1班",
+  "organizer_suffix": "团支部",
+  "student_count": 34,
+  "campus": "示例校区",
+  "address": "示例市示例路1号",
+  "default_venue": "教学楼A",
+  "report_platform": "第二课堂平台",
+  "credit_name": "素质拓展学时",
+  "advisor_title": "班导师",
+  "logo": {
+    "variant": "school",
+    "file": "",
+    "width": 0.62
+  },
+  "logo_confirmed": false,
+  "minutes": {
+    "write_names": false
+  },
+  "fact_words": [
+    "示例校区",
+    "教学楼A",
+    "第二课堂平台",
+    "班导师",
+    "班助",
+    "素质拓展学时"
+  ],
+  "committee": [],
+  "notes": "示例档案：换成本班信息即可使用，不要写入真实姓名与学号。"
+}

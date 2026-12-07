@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>班级活动内容开发技能 · 上手导览</title>
+<style>
+  :root{
+    --bg:#F6F8F7; --card:#FFFFFF; --line:#E1E8E5; --ink:#1B2A26;
+    --muted:#5F6E69; --primary:#0F6E56; --accent:#1D9E75;
+    --wash:#E1F5EE; --amber:#FAEEDA; --amber-ink:#854F0B; --code:#F1F5F3;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;
+    line-height:1.7;font-size:15px}
+  .wrap{max-width:960px;margin:0 auto;padding:32px 24px 64px}
+  .hero{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:32px 34px;margin-bottom:20px}
+  .kicker{font-size:12px;letter-spacing:.14em;color:var(--primary);font-weight:600}
+  h1{font-size:28px;margin:10px 0 8px;font-weight:700;letter-spacing:.01em}
+  .lead{font-size:16px;color:var(--muted);margin:0 0 20px;max-width:720px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px}
+  .badge{font-size:12px;padding:5px 12px;border-radius:999px;
+    background:var(--wash);color:var(--primary);border:1px solid #BFE3D5;font-weight:600}
+  .badge.warn{background:var(--amber);color:var(--amber-ink);border-color:#EFD9A9}
+  section{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:26px 30px;margin-bottom:18px}
+  h2{font-size:19px;margin:0 0 6px;font-weight:700;display:flex;align-items:center;gap:10px}
+  .num{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--primary);
+    color:#fff;font-size:12px;align-items:center;justify-content:center;flex:none;font-weight:600}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 20px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .box{background:#FBFCFB;border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+  .box h3{font-size:15px;margin:0 0 8px;font-weight:700}
+  .box p{margin:0;color:var(--muted);font-size:13.5px}
+  .tag{display:inline-block;font-size:11px;padding:2px 9px;border-radius:6px;
+    background:var(--wash);color:var(--primary);font-weight:600;margin-bottom:10px}
+  .tag.gray{background:#EEF1F0;color:var(--muted)}
+  code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+    background:var(--code);padding:2px 6px;border-radius:5px;font-size:12.5px;color:#224438}
+  pre{background:var(--code);border:1px solid var(--line);border-radius:10px;
+    padding:14px 16px;overflow-x:auto;font-size:12.5px;line-height:1.65;
+    font-family:"SFMono-Regular",Consolas,monospace;color:#224438;margin:10px 0 0}
+  .flow{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;margin-top:6px}
+  .flow .node{flex:1;min-width:180px;background:#FBFCFB;border:1px solid var(--line);
+    border-radius:12px;padding:16px 18px}
+  .flow .node.mid{background:var(--wash);border-color:#BFE3D5}
+  .flow .node b{display:block;font-size:14px;margin-bottom:6px}
+  .flow .node span{font-size:12.5px;color:var(--muted)}
+  .arrow{align-self:center;color:var(--accent);font-size:20px;font-weight:700}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:12.5px;background:#FAFBFA}
+  td:first-child{font-weight:600;white-space:nowrap}
+  .ok{color:var(--primary);font-weight:600}
+  .todo{color:var(--amber-ink);font-weight:600}
+  .tree{font-family:"SFMono-Regular",Consolas,monospace;font-size:12.8px;
+    background:#FBFCFB;border:1px solid var(--line);border-radius:12px;
+    padding:18px 22px;line-height:2;white-space:pre-wrap;color:#2C3B36}
+  .tree b{color:var(--primary);font-weight:700}
+  ul.clean{margin:8px 0 0;padding-left:20px;color:var(--muted);font-size:13.5px}
+  ul.clean li{margin:5px 0}
+  .phase{display:flex;gap:14px;align-items:flex-start;padding:12px 0;
+    border-bottom:1px dashed var(--line)}
+  .phase:last-child{border-bottom:none}
+  .dot{width:22px;height:22px;border-radius:50%;flex:none;font-size:11px;
+    display:flex;align-items:center;justify-content:center;font-weight:700;
+    background:var(--wash);color:var(--primary);border:1px solid #BFE3D5}
+  .phase.pending .dot{background:var(--amber);color:var(--amber-ink);border-color:#EFD9A9}
+  .phase b{font-size:14px}
+  .phase span{color:var(--muted);font-size:13px;display:block}
+  .foot{text-align:center;color:var(--muted);font-size:12.5px;margin-top:26px}
+  .note{background:var(--amber);border:1px solid #EFD9A9;border-radius:10px;
+    padding:12px 16px;font-size:13px;color:var(--amber-ink);margin-top:14px}
+  .note.green{background:var(--wash);border-color:#BFE3D5;color:var(--primary)}
+  @media(max-width:720px){.grid2,.grid3{grid-template-columns:1fr}.wrap{padding:18px 14px 40px}
+    section,.hero{padding:20px}.arrow{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="kicker">WORKBUDDY 技能 · 赛道二参赛作品</div>
+    <h1>班级活动内容开发技能</h1>
+    <p class="lead">把一场班级活动的前、中、后写成三份东西：活动前出公文版 Word 策划书，活动后出 400 字以内的活动总结，班委会前后出会议纪要。学校、班级、场地、封面标识全部外置，换班换校只改一份档案。</p>
+    <div class="badges">
+      <span class="badge">三件套已跑通</span>
+      <span class="badge">一键自检全绿</span>
+      <span class="badge">先问后写，不闷头编</span>
+      <span class="badge">封面标识可切换</span>
+      <span class="badge warn">第 2 / 3 期待迭代</span>
+    </div>
+  </div>
+
+  <section>
+    <h2><span class="num">1</span>它到底帮你做什么</h2>
+    <p class="sub">三句话就能说清，剩下的都由技能包里的脚本完成。</p>
+    <div class="grid3">
+      <div class="box">
+        <span class="tag">活动前</span>
+        <h3>「帮我写一份读书分享会的策划书」</h3>
+        <p>一份符合公文格式的 <code>.docx</code>，带封面、目录、页码，标题字体、行距、层次序数全部按规范排好，直接能交。</p>
+      </div>
+      <div class="box">
+        <span class="tag">活动后</span>
+        <h3>「帮我总结一下这次活动」</h3>
+        <p>一段 300–400 字的总结文字，先事实后评价，直接复制就能用。不生成文档，不啰嗦。</p>
+      </div>
+      <div class="box">
+        <span class="tag">班委会前后</span>
+        <h3>「把讨论整理成会议纪要」</h3>
+        <p>一份纪要 <code>.docx</code>：会议基本情况顶格排，议题、讨论、<b>议定事项</b>、任务分工一层层下来，议定事项缺了自检会报错。</p>
+      </div>
+    </div>
+    <div class="note green">封面默认只用<b>校徽 + 校名</b>，不带学院名。因为学院名一印上去，别的班、别的学院拿去用就会串校——要不要加院名，由使用的人自己定。</div>
+  </section>
+
+  <section>
+    <h2><span class="num">2</span>四步就能用</h2>
+    <p class="sub">不需要懂代码，命令只在第一次配置和最后验收时各用一次。</p>
+    <div class="grid2">
+      <div class="box">
+        <span class="tag gray">第 1 步 · 约 1 分钟</span>
+        <h3>把文件夹放进去</h3>
+        <p>整个 <code>hhu-class-activity</code> 拷到 <code>~/.workbuddy/skills/</code>，重启对话即可被识别。需要 Python 3 和 python-docx、Pillow。</p>
+      </div>
+      <div class="box">
+        <span class="tag gray">第 2 步 · 约 2 分钟</span>
+        <h3>填档案，顺便定标识</h3>
+        <p>运行 <code>init_profile.py</code> 生成 <code>class-profile.json</code>，把 <code>{{...}}</code> 换成你们班信息。想用院名版封面，加 <code>--logo school-college</code>。</p>
+      </div>
+      <div class="box">
+        <span class="tag gray">第 3 步 · 约 1 分钟</span>
+        <h3>说一句人话</h3>
+        <p>「班级要办 XX，做个方案」「总结一下 XX 活动」「把班委会整理成纪要」。它会先问你 3 个问题再动笔。</p>
+      </div>
+      <div class="box">
+        <span class="tag gray">第 4 步 · 约 1 分钟</span>
+        <h3>验收</h3>
+        <p>跑 <code>selfcheck.py</code>，出现「全部通过」即这台机器可用。会留两份演示成品：策划书与纪要各一份。</p>
+      </div>
+    </div>
+    <pre>python scripts/init_profile.py --check          # 看当前档案、封面标识、本机环境
+python scripts/intake.py --phase plan           # 看这一稿要问你什么（总结用 summary，纪要用 meeting）
+python scripts/selfcheck.py                     # 一键验收，出现「全部通过」即可</pre>
+  </section>
+
+  <section>
+    <h2><span class="num">3</span>它一题一题问，问过就不再问</h2>
+    <p class="sub">不问就写不对，一次抛五条又会把人问跑。所以一次只问一题、每题带默认值，答完立刻记下来。</p>
+    <div class="flow">
+      <div class="node"><b>① 问与记 · ask / answer</b><span>一次一题，附默认值和「为什么问」；回一句就写进 <code>.activity-session.json</code></span></div>
+      <div class="arrow">→</div>
+      <div class="node mid"><b>② 搭骨架 · draft</b><span>按档案 + 你的答案生成九章 JSON，每章标着「【待写】该写什么」</span></div>
+      <div class="arrow">→</div>
+      <div class="node"><b>③ 出稿与回执 · build / receipt</b><span>生成 <code>.docx</code>、两道校验，最后给一张回执卡</span></div>
+    </div>
+
+    <div class="grid3" style="margin-top:22px">
+      <div class="box">
+        <span class="tag">保证一</span>
+        <h3>答过的绝不重问</h3>
+        <p>档案里有的（班级、人数、场地、报备平台）不问；会话里答过的不问；上一份策划书写明的不问。封面标识答一次就写回档案。</p>
+      </div>
+      <div class="box">
+        <span class="tag">保证二</span>
+        <h3>占位没填不许出稿</h3>
+        <p>骨架里只要还有一章是「【待写】」，生成就会被拦住并列出还差哪几章——避免交出一份印着「待写」字样的稿子。</p>
+      </div>
+      <div class="box">
+        <span class="tag">保证三</span>
+        <h3>回执卡说清哪些是假设</h3>
+        <p>交付时列三件事：你给的事实、按默认填的项（点名提醒核对）、成品路径与校验结果。不让你误以为自己确认过。</p>
+      </div>
+    </div>
+
+    <p class="sub" style="margin:22px 0 6px">每个阶段大概问些什么：</p>
+    <div class="grid3">
+      <div class="box">
+        <span class="tag">策划书 · 7 问</span>
+        <h3>标识 / 名称 / 时间 / 场地…</h3>
+        <p>封面要不要带学院名；活动叫什么、什么主题；什么时候办、在哪办、多少人、主办口径、要不要附件。必答的只有活动名称。</p>
+      </div>
+      <div class="box">
+        <span class="tag">活动总结 · 4 问</span>
+        <h3>办成了吗 / 补什么 / 点名吗</h3>
+        <p>时间地点人数有没有变；有什么临时调整、突发情况、同学反馈；要不要写具体数据、点名表扬（默认不点）。策划书里写过的不再问。</p>
+      </div>
+      <div class="box">
+        <span class="tag">会议纪要 · 7 问</span>
+        <h3>定了什么 / 谁在场 / 怎么分工</h3>
+        <p>第一题永远是「讨论了什么、最后怎么定的」——这是纪要主线，必须你给。其余依次问会议名称、时间地点形式、主持记录与应到实到、分工、写不写姓名。</p>
+      </div>
+    </div>
+
+    <p class="sub" style="margin:22px 0 6px">封面标识六种选法，默认第一种：</p>
+    <table>
+      <tr><th>选项</th><th>内容</th><th>什么时候用</th></tr>
+      <tr><td>① 只有校徽和校名</td><td>默认</td><td>任何学校都能直接用，不会印着别人的院名</td></tr>
+      <tr><td>② 再加学院名</td><td>校徽 + 校名 + 学院名 + 英文院名</td><td>本院材料；<b>内置图是本校素材，换校须自备图片</b></td></tr>
+      <tr><td>③ 只要校徽</td><td>单独校徽</td><td>简洁的内部材料</td></tr>
+      <tr><td>④ 只要校名</td><td>书法校名</td><td>纯文字标识</td></tr>
+      <tr><td>⑤ 不放图</td><td>封面纯文字</td><td>不需要任何标识时</td></tr>
+      <tr><td>⑥ 自己的图片</td><td>档案里写路径</td><td>换校、换院时最稳的做法</td></tr>
+    </table>
+    <div class="note">答一次就记住：选择写回 <code>class-profile.json</code> 的 <code>logo</code>，<code>logo_confirmed</code> 变 <code>true</code>，之后不再问。图片找不到时封面自动留白，不会因为缺图停下不写稿。</div>
+  </section>
+
+  <section>
+    <h2><span class="num">4</span>三件套为什么算「合并」</h2>
+    <p class="sub">关键不是把几份说明放在一起，而是让它们共用同一份事实。</p>
+    <div class="flow">
+      <div class="node"><b>阶段 A · 策划书</b><span>问清要素 → 生成 <code>content.json</code> → 排版引擎出 <code>.docx</code> → 两道自检</span></div>
+      <div class="arrow">→</div>
+      <div class="node mid"><b>content.json</b><span>一次活动的唯一事实源：名称、时间、地点、人数、流程、主办单位、议定事项</span></div>
+      <div class="arrow">→</div>
+      <div class="node"><b>阶段 B / C · 总结与纪要</b><span>读同一份文件取既定事实 + 你补充的现场情况 → ≤400 字文字 / 纪要 <code>.docx</code></span></div>
+    </div>
+    <p class="sub" style="margin:16px 0 0">旧版总结技能默认「工作区里通常有 content.json」，别人拿去根本没有；现在这份文件由阶段 A 真实产出，闭环才成立。纪要的「议定事项」与策划书的活动安排互为印证，改一处要同步另一处。</p>
+  </section>
+
+  <section>
+    <h2><span class="num">5</span>文件地图</h2>
+    <p class="sub">每个文件一句话说清，看不懂代码也没关系。</p>
+    <div class="tree"><b>hhu-class-activity/</b>
+├── <b>SKILL.md</b>                 技能主流程：判断用户想干什么，再决定走哪条路
+├── <b>QUICKSTART.md</b>            5 分钟上手说明，给第一次用的人
+├── <b>GUIDE.html</b>               当前这个图文导览页
+├── <b>references/</b>              需要时才读的详细资料
+│   ├── profile-guide.md        档案字段（含 logo / minutes）、换班流程
+│   ├── schema.md               content.json 字段（含会议纪要写法）
+│   ├── content-guide.md        各章怎么写、成品段落范本
+│   ├── format-spec.md          公文排版精确参数
+│   └── contest.md              比赛要求、评审五维自评、提交清单
+├── <b>assets/</b>                  模板与素材，不会被读进上下文
+│   ├── class-profile.template.json   空白档案模板
+│   ├── class-profile.example.json    虚构示例档案
+│   ├── example-plan.json / example-reading.json   策划书内容示例
+│   ├── example-minutes.json         会议纪要内容示例
+│   ├── <b>logos/</b>                 四种内置标识 + README（怎么换成自己的图）
+│   └── demo/                        自检生成的演示成品：策划书 + 纪要
+└── <b>scripts/</b>                 确定性工作交给代码，不靠模型临场发挥
+    ├── <b>flow.py</b>                   交互编排：status / ask / answer / draft / build / receipt
+    ├── <b>session.py</b>                会话状态：记住答过什么，答过的不再问
+    ├── profile.py              读档案、解析封面标识，校情的唯一入口
+    ├── intake.py               问题库：三个阶段各一套问题与默认值
+    ├── init_profile.py         初始化档案 + 探测环境 + 定标识
+    ├── selfcheck.py            六步自检：标识 / 策划书 / 两道校验 / 纪要 / 交互流程
+    ├── build_plan.py / hhu_docx.py   内容 JSON → Word 排版引擎
+    ├── verify_docx.py / audit_spec.py  综合自检 / 公文八条审计
+    └── fonts.py / pdf2png.py   字体回退 / 目检转图</div>
+    <ul class="clean">
+      <li>所有脚本按自身位置找资源，包内<b>没有任何本机绝对路径</b>，换台电脑照样跑。</li>
+      <li>学校、班级、楼宇、平台名、封面标识一律从 <code>class-profile.json</code> 读，示例里的「示例大学」只是占位。</li>
+      <li>示例不含真实姓名与全班名单；纪要默认只写职务，对应比赛「不涉密」红线。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="num">6</span>比赛怎么打分，我们靠什么拿分</h2>
+    <p class="sub">评审五维，对照宣讲会公开版 PPT 第 17 页。</p>
+    <table>
+      <tr><th>维度</th><th>官方口径</th><th>本技能的做法</th><th>状态</th></tr>
+      <tr><td>实用性</td><td>是否解决真实问题</td><td>策划书、总结、纪要是班级高频刚需；已有真实活动沉淀为示例</td><td class="ok">已具备</td></tr>
+      <tr><td>技术性</td><td>方案合理、完成度与稳定性</td><td>12 个脚本组成「问答状态机 + 排版链路 + 双重校验」；自检六步、17 项流程断言全绿</td><td class="ok">已具备</td></tr>
+      <tr><td>创新性</td><td>思路是否有新意</td><td>一份 content.json 串起三件套；把「问了什么、答了什么」做成可续跑的会话状态，换人不重问</td><td class="ok">已具备</td></tr>
+      <tr><td>美观性</td><td>界面交互、演示是否清晰</td><td>公文级封面目录页码、两份演示成品、本导览页；答辩演示脚本待补</td><td class="todo">部分具备</td></tr>
+      <tr><td>规范性</td><td>材料齐全可复现、符合平台规范</td><td>元数据完整、三级加载分层、说明齐全、无硬编码路径；已开源到 GitHub，作品说明书待补</td><td class="ok">已具备</td></tr>
+    </table>
+    <div class="note">宣讲材料点名的四个坑，本包逐个避开了：知识不全塞正文、description 写进真实问法、内容不重复写两遍、<b>脚本不写死本机绝对路径</b>。</div>
+  </section>
+
+  <section>
+    <h2><span class="num">7</span>进度与下一步</h2>
+    <p class="sub">按约定分期做，不一次性堆完。</p>
+    <div class="phase"><div class="dot">1</div><div><b>第 1 期 · 最小可跑闭环（已完成）</b><span>骨架、主流程、班级档案、上手说明、图文导览、去硬编码、一键自检；策划书 + 总结两件套跑通。</span></div></div>
+    <div class="phase"><div class="dot">2</div><div><b>第 1.5 期 · 通用化加固（已完成）</b><span>封面标识六种选法且默认只用校名校徽；生成前询问；会议纪要成为第三件套并带纪要自检。</span></div></div>
+    <div class="phase"><div class="dot">3</div><div><b>第 1.6 期 · 交互流程与开源（本次完成）</b><span>五步状态机（问—答—记—生成—回执），答过的不重问、占位不填不出稿；自检扩到六步 17 项断言；仓库发布到 GitHub。</span></div></div>
+    <div class="phase pending"><div class="dot">4</div><div><b>第 2 期 · 补齐中间文体</b><span>活动通知、主持词、新闻稿 / 推文、签到表与报名表，让「活动内容开发」名副其实。</span></div></div>
+    <div class="phase pending"><div class="dot">5</div><div><b>第 3 期 · 对齐参赛提交</b><span>作品说明书、演示脚本、答辩要点、五维自评表定稿。</span></div></div>
+  </section>
+
+  <p class="foot">本技能已开源，仓库与安装方式见包内 <code>README.md</code>　|　时间线与提交要求以大赛官方通知为准</p>
+</div>
+</body>
+</html>
